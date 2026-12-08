@@ -1,0 +1,15 @@
+# Netlify: статический сайт без сборки.
+# Каждый push в ветку main автоматически публикуется на Netlify.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
